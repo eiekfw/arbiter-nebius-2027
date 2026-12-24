@@ -4,10 +4,10 @@ export const DEFAULT_NEBIUS_BASE_URL =
   process.env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1";
 
 export const DEFAULT_NANO_MODEL =
-  process.env.NEBIUS_NANO_MODEL || "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B";
+  process.env.NEBIUS_NANO_MODEL || "nvidia/Nemotron-3_5-Lightning";
 
 export const DEFAULT_SUPER_MODEL =
-  process.env.NEBIUS_SUPER_MODEL || "nvidia/nemotron-3-super-120b-a12b";
+  process.env.NEBIUS_SUPER_MODEL || "nvidia/Nemotron-3.5-Super-VL";
 
 export interface NebiusCallResult<T> {
   data: T;
@@ -198,7 +198,7 @@ Extract 4-5 atomic verifiable claims now.`;
     systemPrompt,
     userPrompt,
     temperature: 0.2,
-    maxTokens: 2800,
+    maxTokens: 3500,
   });
 
   const parsed = extractJsonObject(result.content) as Partial<NanoExtractionOutput>;
@@ -443,7 +443,7 @@ Investigator Question: ${params.question}`;
     systemPrompt,
     userPrompt,
     temperature: 0.3,
-    maxTokens: 1800,
+    maxTokens: 2600,
     jsonMode: false,
   });
 

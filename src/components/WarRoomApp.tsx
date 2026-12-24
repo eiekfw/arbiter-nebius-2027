@@ -87,8 +87,8 @@ export function WarRoomApp() {
   const [config, setConfig] = useState<RuntimeKeyConfig>({
     nebiusApiKey: "",
     nebiusBaseUrl: "https://api.tokenfactory.nebius.com/v1",
-    nanoModel: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
-    superModel: "nvidia/nemotron-3-super-120b-a12b",
+    nanoModel: "nvidia/Nemotron-3_5-Lightning",
+    superModel: "nvidia/Nemotron-3.5-Super-VL",
     tavilyApiKey: "",
     composioApiKey: "",
     forceDemo: false,
