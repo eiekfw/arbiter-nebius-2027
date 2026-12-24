@@ -71,6 +71,7 @@ async function callNebiusChat(params: {
   temperature: number;
   maxTokens: number;
   jsonMode?: boolean;
+  enableThinking?: boolean;
 }): Promise<{
   content: string;
   reasoningTrace?: string;
@@ -98,6 +99,9 @@ async function callNebiusChat(params: {
       temperature: params.temperature,
       max_tokens: params.maxTokens,
       ...(params.jsonMode !== false ? { response_format: { type: "json_object" } } : {}),
+      ...(params.enableThinking === false
+        ? { chat_template_kwargs: { enable_thinking: false } }
+        : {}),
     }),
     signal: AbortSignal.timeout(65000),
   });
@@ -199,6 +203,7 @@ Extract 4-5 atomic verifiable claims now.`;
     userPrompt,
     temperature: 0.2,
     maxTokens: 3500,
+    enableThinking: false,
   });
 
   const parsed = extractJsonObject(result.content) as Partial<NanoExtractionOutput>;
@@ -319,7 +324,7 @@ Produce the structured adversarial due-diligence dossier JSON.`;
     systemPrompt,
     userPrompt,
     temperature: 0.25,
-    maxTokens: 6500,
+    maxTokens: 9000,
   });
 
   const parsed = extractJsonObject(result.content) as Partial<SuperAuditOutput>;
@@ -443,8 +448,9 @@ Investigator Question: ${params.question}`;
     systemPrompt,
     userPrompt,
     temperature: 0.3,
-    maxTokens: 2600,
+    maxTokens: 2000,
     jsonMode: false,
+    enableThinking: false,
   });
 
   return {
