@@ -34,3 +34,7 @@ next-env.d.ts
 # local workspace instructions
 GEMINI.md
 HACKATHON_BRIEF.md
+
+# large local media recordings
+submission/*.mp4
+submission/*.webm
